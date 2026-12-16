@@ -34,9 +34,11 @@
 #define FCY 16000000UL
 #include <libpic30.h>
  
+void testAccel(void);
+
 int main(void) {
-    int16_t ax, ay, az;
-    char str[20];
+//    int16_t ax, ay, az;
+//    char str[20];
     I2C1_Init();
     lcd_init();
     buzzerInit();
@@ -46,14 +48,31 @@ int main(void) {
         while(1);
     }
     while (1){
-        lis3dh_read(&ax, &ay, &az);
-        sprintf(str,"%5d, %5d", ax, ay);
-        lcd_setCursor(0, 0);
-        lcd_printStr(str);
-        sprintf(str, "%5d", az);
-        lcd_setCursor(0, 1);
-        lcd_printStr(str);
-        __delay_ms(500);
+//        lis3dh_read(&ax, &ay, &az);
+//        sprintf(str,"%3d, %4d", ax, ay);
+//        lcd_setCursor(0, 0);
+//        lcd_printStr(str);
+//        sprintf(str, "%5d", az);
+//        lcd_setCursor(0, 1);
+//        lcd_printStr(str);
+//        __delay_ms(500);
+        testAccel();
     }
     return 0;
+}
+
+void testAccel() {
+    int16_t ax, ay, az;
+    char str[20];
+    
+    lis3dh_read(&ax, &ay, &az);
+    sprintf(str,"%3d, %4d", ax, ay);
+    lcd_setCursor(0, 0);
+    lcd_printStr(str);
+    sprintf(str, "%5d", az);
+    lcd_setCursor(0, 1);
+    lcd_printStr(str);
+    __delay_ms(500);
+    
+    return;
 }
