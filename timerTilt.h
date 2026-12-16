@@ -1,0 +1,23 @@
+/* 
+ * File:   timerTilt.h
+ * Author: Peter
+ *
+ * Created on December 16, 2026, 1:17 PM
+ */
+
+#ifndef TIMERTILT_H
+#define	TIMERTILT_H
+
+#ifdef	__cplusplus
+extern "C" {
+#endif
+
+void timerInit(void);
+
+
+#ifdef	__cplusplus
+}
+#endif
+
+#endif	/* TIMERTILT_H */
+

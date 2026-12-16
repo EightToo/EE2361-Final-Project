@@ -5,3 +5,5 @@
 *.map
 *.xml
 *.properties
+/.generated_files
+/nbproject
