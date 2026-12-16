@@ -22,6 +22,10 @@
 #define ADDR_W         ((LIS3DH_ADDR << 1) | 0)
 #define ADDR_R         ((LIS3DH_ADDR << 1) | 1)
 
+
+// Reads one byte from the chip. 
+// After that we tell it what to do next: ACKs (send another byte) or NACKs (that was the last one).
+// use ack = 1 for every byte execpt the final one. 
 static uint8_t i2cRead(uint8_t ack) {
     uint8_t data;
 
@@ -35,6 +39,8 @@ static uint8_t i2cRead(uint8_t ack) {
     return data;
 }
 
+// Writes one byte to a LIS3DH setting register. datasheet has more info.
+// the ones listed above are the registers that we are going to use. 
 static void writeReg(uint8_t reg, uint8_t value) {
     I2C1_Start();
     I2C1_Write(ADDR_W);
@@ -43,9 +49,11 @@ static void writeReg(uint8_t reg, uint8_t value) {
     I2C1_Stop();
 }
 
+
+// Reads the value from one of the chips registers. used to read the ID.
+// also used by the register to confirm whats there.
 static uint8_t readReg(uint8_t reg) {
     uint8_t value;
-
     I2C1_Start();
     I2C1_Write(ADDR_W);
     I2C1_Write(reg);
@@ -55,6 +63,10 @@ static uint8_t readReg(uint8_t reg) {
     I2C1_Stop();
     return value;
 }
+// Sets up the accelerometer. call this one at startup after I2C1_Init().
+// it checks the chips ID first. if it fails it will let you know. main.c shows an example with the !init if statement.
+// then it turns on X, Y, and Z at 100 samples/sec with a +/- 2g range.
+// returns 1 if the chip is answered. 0 if it didnt. (check wiring, power and the adrress in LIS3DH_ADDR).
 
 uint8_t lis3dh_init(void) {
     if (readReg(REG_WHO_AM_I) != WHO_AM_I_VAL) {
@@ -65,6 +77,10 @@ uint8_t lis3dh_init(void) {
     return 1;
 }
 
+// Reads the current acceleration on all three axes at once.
+// Results are in milli-g, so 1000 = 1g.
+// Sitting on a flat table should give 0 0 on x and y. (roughly). and z at +1000.
+// pass in the address of your variables, like lis3dh_read(&ax, &ay, &az)
 void lis3dh_read(int16_t *x, int16_t *y, int16_t *z) {
     uint8_t buf[6];
     uint8_t i;
