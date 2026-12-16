@@ -3,8 +3,8 @@
     <type>com.microchip.mplab.nbide.embedded.makeproject</type>
     <configuration>
         <data xmlns="http://www.netbeans.org/ns/make-project/1">
-            <name>EE2361-Final-Project</name>
-            <creation-uuid>8b9f57d1-8cba-4d1f-ad43-d7430ae6e83a</creation-uuid>
+            <name>final project 2361</name>
+            <creation-uuid>7793bdb2-ed41-48ca-af91-984d7d6045ae</creation-uuid>
             <make-project-type>0</make-project-type>
             <sourceEncoding>ISO-8859-1</sourceEncoding>
             <make-dep-projects/>

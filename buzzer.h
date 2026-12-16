@@ -68,12 +68,32 @@
 extern "C" {
 #endif /* __cplusplus */
 
+    typedef struct {
+    uint16_t freq;      // Hz, REST for silence, SONG_END to loop
+    uint16_t ms;        // Note length in ms
+} Note;
+
+extern const Note guileSong[];
+extern const Note stormsSong[];
+
+// Sets up RB5, Timer4 (tone) and Timer5 (1 ms note clock)
+void buzzerInit(void);
+
+// Starts a song in the background and returns right away. It loops forever
+// until songStop() is called. Calling it again switches songs.
+void playSong(const Note *song);
+
+// Stops the music and silences the buzzer
+void stopSong(void);
+
+    
+/* OLD NOTES
     void delayMs(uint16_t ms);
     void playNote(uint16_t freq, uint16_t ms);
     void playGuile(void); // plays guile theme
     void playSongOfStorms(void); //plays song of storms from zelda
     void buzzerInit(void);
-
+*/
 #ifdef	__cplusplus
 }
 #endif /* __cplusplus */

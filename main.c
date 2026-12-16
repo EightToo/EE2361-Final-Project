@@ -46,6 +46,8 @@ int main(void) {
     
     if(!lis3dh_init()){
         lcd_printStr("NO SENSOR");
+        playSong(stormsSong);
+        
         while(1);
     }
     while (1){
@@ -60,7 +62,6 @@ int main(void) {
 void testAccel() {
     int16_t ax, ay, az;
     char str[20];
-    
     lis3dh_read(&ax, &ay, &az);
     sprintf(str,"%3d, %4d", ax, ay);
     lcd_setCursor(0, 0);
@@ -69,6 +70,6 @@ void testAccel() {
     lcd_setCursor(0, 1);
     lcd_printStr(str);
     __delay_ms(500);
-    
+    stopSong();
     return;
 }
