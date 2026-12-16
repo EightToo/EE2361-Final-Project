@@ -17,6 +17,7 @@ void setTime(unsigned int);
 unsigned int getTime(void);
 unsigned int readDirection(void);
 void tiltTest(void);
+void userTimer(void);
 
 #ifdef	__cplusplus
 }

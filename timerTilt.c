@@ -9,12 +9,13 @@
 #include "timerTilt.h"
 #include "lis3dh.h"
 #include "lcd.h"
+#define FCY 16000000UL
+#include <libpic30.h>
 
 #define FLAT 0U
 #define RIGHT 1U
 #define LEFT 2U
 #define BACK 3U
-#define OTHER 4U
 
 volatile unsigned int time = 0;
 
@@ -79,4 +80,48 @@ void tiltTest(void) {
             lcd_printStr("back");
             break;
     }
+}
+
+void userTimer(void) {
+    unsigned short int out = 0;
+    unsigned int tempTime = 0;
+    unsigned int direction;
+    while (!out) {
+        direction = readDirection();
+        switch(direction) {
+            case FLAT:
+                lcdPrintTime(tempTime);
+                __delay_ms(100);
+                break;
+                
+            case RIGHT:
+                if (tempTime < 100) tempTime++;
+                lcdPrintTime(tempTime);
+                __delay_ms(100);
+                break;
+                
+            case LEFT:
+                if (tempTime > 0) tempTime--;
+                lcdPrintTime(tempTime);
+                __delay_ms(100);
+                break;
+                
+            case BACK:
+                setTime(tempTime);
+                out = 1;
+                lcdPrintTime(tempTime);
+                break;
+        }
+        TMR2 = 0;
+    }    
+}
+
+void lcdPrintTime(unsigned int time) {
+    char str[5];
+    sprintf(str, "%5d", time);
+    
+    lcd_clear();
+    lcd_printStr(str);
+    lcd_setCursor(0, 1);
+    lcd_printStr("seconds");
 }

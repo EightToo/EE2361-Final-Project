@@ -50,7 +50,8 @@ int main(void) {
     }
     while (1){
 //        testAccel();
-        tiltTest();
+//        tiltTest();
+        userTimer();
         __delay_ms(100);
     }
     return 0;
