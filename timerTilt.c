@@ -9,7 +9,13 @@
 #include "timerTilt.h"
 #include "lis3dh.h"
 
-volatile unsigned int time;
+#define FLAT 0U
+#define RIGHT 1U
+#define LEFT 2U
+#define BACK 3U
+#define OTHER 4U
+
+volatile unsigned int time = 0;
 
 void __attribute__((__interrupt__)) _T2Interrupt(void) {
     _T2IF = 0;
@@ -26,4 +32,27 @@ void timerInit(void) {
     
     _T2IE = 1;
     T2CONbits.TON = 1;
+}
+
+void setTime(unsigned int input) {
+    time = input;
+    return;
+}
+
+unsigned int getTime(void) {
+    return time;
+}
+
+unsigned int readDirection(void) {
+    int16_t ax, ay, az;
+    lis3dh_read(&ax, &ay, &az);
+    
+    if (ax < 150 && ax > -150) {
+        if (ay < 100 && ay > -100) return FLAT;
+        else if (ay < -700 && ay > -900) return BACK;
+    }
+    else if (az > 750 && az < 950) {
+        if (ax > 450 && ax < 650) return RIGHT;
+        else if (ax < -450 && ax > -650) return LEFT;
+    }
 }

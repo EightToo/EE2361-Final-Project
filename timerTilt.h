@@ -13,7 +13,8 @@ extern "C" {
 #endif
 
 void timerInit(void);
-
+void setTime(unsigned int);
+unsigned int getTime(void);
 
 #ifdef	__cplusplus
 }
