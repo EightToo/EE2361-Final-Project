@@ -34,6 +34,8 @@
 #include "timerTilt.h"
 #define FCY 16000000UL
 #include <libpic30.h>
+
+//volatile unsigned int state;
  
 void testAccel(void);
 
@@ -47,7 +49,9 @@ int main(void) {
         while(1);
     }
     while (1){
-        testAccel();
+//        testAccel();
+        tiltTest();
+        __delay_ms(100);
     }
     return 0;
 }

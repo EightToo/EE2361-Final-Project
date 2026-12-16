@@ -51,5 +51,6 @@ void lcd_init(void);
 void lcd_print_char(char character);
 void lcd_setCursor(uint8_t x, uint8_t y);
 void lcd_printStr(const char *str);
+void lcd_clear(void);
 
 #endif

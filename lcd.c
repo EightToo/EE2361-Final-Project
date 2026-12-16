@@ -112,3 +112,8 @@ void lcd_printStr(const char *str) {
         str++;
     }
 }
+
+void lcd_clear(void) {
+    lcd_cmd(0x01);
+    return;
+}

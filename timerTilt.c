@@ -8,6 +8,7 @@
 #include <xc.h>
 #include "timerTilt.h"
 #include "lis3dh.h"
+#include "lcd.h"
 
 #define FLAT 0U
 #define RIGHT 1U
@@ -54,5 +55,28 @@ unsigned int readDirection(void) {
     else if (az > 750 && az < 950) {
         if (ax > 450 && ax < 650) return RIGHT;
         else if (ax < -450 && ax > -650) return LEFT;
+    }
+    else return FLAT;
+}
+
+void tiltTest(void) {
+    unsigned int direction = readDirection();
+    switch(direction) {
+        case FLAT:
+            lcd_clear();
+            lcd_printStr("flat");
+            break;
+        case RIGHT:
+            lcd_clear();
+            lcd_printStr("right");
+            break;
+        case LEFT:
+            lcd_clear();
+            lcd_printStr("left");
+            break;
+        case BACK:
+            lcd_clear();
+            lcd_printStr("back");
+            break;
     }
 }
