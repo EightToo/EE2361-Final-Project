@@ -43,6 +43,8 @@ int main(void) {
     I2C1_Init();
     lcd_init();
     buzzerInit();
+    timerInit();
+    initBuffer();
     
     if(!lis3dh_init()){
         lcd_printStr("NO SENSOR");
@@ -53,7 +55,9 @@ int main(void) {
     while (1){
 //        testAccel();
 //        tiltTest();
-        userTimer();
+        if (userTimer()) {
+            if (mainTimer()) playSong(stormsSong);
+        }
         __delay_ms(100);
     }
     return 0;
@@ -70,6 +74,6 @@ void testAccel() {
     lcd_setCursor(0, 1);
     lcd_printStr(str);
     __delay_ms(500);
-    stopSong();
+//    stopSong();
     return;
 }

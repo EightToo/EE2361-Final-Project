@@ -9,6 +9,9 @@
 #include "timerTilt.h"
 #include "lis3dh.h"
 #include "lcd.h"
+#include "buzzer.h"
+#include "circleBuffer.h"
+
 #define FCY 16000000UL
 #include <libpic30.h>
 
@@ -18,6 +21,7 @@
 #define BACK 3U
 
 volatile unsigned int time = 0;
+volatile unsigned short int isDone = 0;
 
 void __attribute__((__interrupt__)) _T2Interrupt(void) {
     _T2IF = 0;
@@ -26,7 +30,7 @@ void __attribute__((__interrupt__)) _T2Interrupt(void) {
 
 void timerInit(void) {
     T2CON = 0;
-    T2CONbits.T32 = 1;
+    T2CONbits.T32 = 0;
     T2CONbits.TCKPS = 0b11; //1:256
     
     TMR2 = 0;
@@ -48,6 +52,8 @@ unsigned int getTime(void) {
 unsigned int readDirection(void) {
     int16_t ax, ay, az;
     lis3dh_read(&ax, &ay, &az);
+    putVal(az);
+    if (getAvg() < 100) return BACK;
     
     if (ax < 150 && ax > -150) {
         if (ay < 100 && ay > -100) return FLAT;
@@ -82,7 +88,7 @@ void tiltTest(void) {
     }
 }
 
-void userTimer(void) {
+unsigned int userTimer(void) {
     unsigned short int out = 0;
     unsigned int tempTime = 0;
     unsigned int direction;
@@ -107,21 +113,34 @@ void userTimer(void) {
                 break;
                 
             case BACK:
+                stopSong();
                 setTime(tempTime);
                 out = 1;
                 lcdPrintTime(tempTime);
                 break;
         }
-        TMR2 = 0;
-    }    
+    }
+    TMR2 = 0;
+    if (tempTime) return 1;
+    else return 0;
 }
 
-void lcdPrintTime(unsigned int time) {
-    char str[5];
-    sprintf(str, "%5d", time);
+void lcdPrintTime(unsigned int inTime) {
+    char str[8];
+    sprintf(str, "%5d", inTime);
     
     lcd_clear();
     lcd_printStr(str);
     lcd_setCursor(0, 1);
     lcd_printStr("seconds");
+}
+
+unsigned int mainTimer(void) {
+    while(time) {
+        lcdPrintTime(time);
+        __delay_ms(200);
+    }
+    lcd_clear();
+    lcd_printStr("DONE");
+    return 1;
 }

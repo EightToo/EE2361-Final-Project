@@ -12,12 +12,16 @@
 extern "C" {
 #endif
 
+extern volatile unsigned int time;
+extern volatile unsigned short int isDone;
+    
 void timerInit(void);
 void setTime(unsigned int);
 unsigned int getTime(void);
 unsigned int readDirection(void);
 void tiltTest(void);
-void userTimer(void);
+unsigned int userTimer(void);
+unsigned int mainTimer(void);
 
 #ifdef	__cplusplus
 }
