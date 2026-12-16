@@ -15,6 +15,7 @@ extern "C" {
 void timerInit(void);
 void setTime(unsigned int);
 unsigned int getTime(void);
+unsigned int readDirection(void);
 
 #ifdef	__cplusplus
 }
