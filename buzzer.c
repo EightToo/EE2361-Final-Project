@@ -11,27 +11,6 @@
 #define FCY 16000000UL
 #include <libpic30.h>
 
-// CW1: FLASH CONFIGURATION WORD 1
-#pragma config WDTPS = PS32768
-#pragma config FWPSA = PR128
-#pragma config WINDIS = ON
-#pragma config FWDTEN = OFF
-#pragma config ICS = PGx1
-#pragma config GWRP = OFF
-#pragma config GCP = OFF
-#pragma config JTAGEN = OFF
-
-// CW2: FLASH CONFIGURATION WORD 2
-#pragma config POSCMOD = NONE
-#pragma config I2C1SEL = PRI
-#pragma config IOL1WAY = OFF
-#pragma config OSCIOFNC = ON
-#pragma config FCKSM = CSECME
-#pragma config FNOSC = FRCPLL
-#pragma config SOSCSEL = SOSC
-#pragma config WUTSEL = LEG
-#pragma config IESO = ON
-
 #define TMR2_HZ 2000000UL          // 16 MHz / 8 prescaler
 
 // Note frequencies in Hz (0 = rest)

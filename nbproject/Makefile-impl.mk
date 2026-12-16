@@ -24,7 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-PROJECTNAME=EE2361-Final-Project.X
+PROJECTNAME=EE2361-Final-Project
 
 # Active Configuration
 DEFAULTCONF=default
